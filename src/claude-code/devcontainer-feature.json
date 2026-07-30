@@ -1,0 +1,20 @@
+{
+  "id": "claude-code",
+  "name": "Claude Code (native installer)",
+  "version": "1.0.0",
+  "description": "Installs Claude Code via the official native installer (claude.ai/install.sh) instead of npm. Pinning an exact version disables auto-update; 'stable' or 'latest' (default) leave it enabled.",
+  "documentationURL": "https://github.com/hiimtmac/devcontainer-features/blob/main/src/claude-code/README.md",
+  "keywords": ["claude", "claude-code", "anthropic", "ai", "cli", "coding", "agent"],
+  "options": {
+    "version": {
+      "type": "string",
+      "default": "latest",
+      "description": "'latest' (default) or 'stable' to track upstream and auto-update. An exact version like 2.1.89 pins that version and disables auto-update."
+    },
+    "verifyManifest": {
+      "type": "boolean",
+      "default": true,
+      "description": "Verify the release manifest's GPG signature before trusting checksums when an exact version is pinned. Requires gnupg."
+    }
+  }
+}

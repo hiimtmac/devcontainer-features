@@ -1,0 +1,30 @@
+{
+  "id": "swiftly",
+  "name": "Swiftly (Swift toolchain manager)",
+  "version": "1.0.0",
+  "description": "Installs swiftly, the official Swift toolchain manager. By default also installs the latest Swift toolchain via swiftly.",
+  "documentationURL": "https://github.com/hiimtmac/devcontainer-features/blob/main/src/swiftly/README.md",
+  "keywords": ["swift", "swiftly", "toolchain", "cli"],
+  "options": {
+    "installSwift": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether to also install a Swift toolchain via swiftly. Set to false to install only swiftly itself."
+    },
+    "version": {
+      "type": "string",
+      "default": "latest",
+      "description": "Version of swiftly itself to install, e.g. 1.1.2. 'latest' resolves the current release at build time."
+    },
+    "verifySignature": {
+      "type": "boolean",
+      "default": true,
+      "description": "Verify the downloaded swiftly archive against swift.org's PGP signing keys."
+    },
+    "swiftVersion": {
+      "type": "string",
+      "default": "latest",
+      "description": "Swift toolchain version to install and set active, e.g. 6.0.3, 5.10.1, or 'main-snapshot'. Only used when installSwift is true."
+    }
+  }
+}

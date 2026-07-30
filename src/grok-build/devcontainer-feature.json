@@ -1,0 +1,21 @@
+{
+  "id": "grok-build",
+  "name": "Grok Build",
+  "version": "1.0.0",
+  "description": "Installs the xAI Grok Build CLI (grok) via the upstream installer, without host-shared mounts.",
+  "documentationURL": "https://github.com/hiimtmac/devcontainer-features/blob/main/src/grok-build/README.md",
+  "keywords": ["grok", "grok-build", "xai", "ai", "cli", "coding", "agent"],
+  "options": {
+    "version": {
+      "type": "string",
+      "default": "latest",
+      "description": "Version to install, e.g. 0.2.51. Use 'latest' (default) for the current channel release."
+    },
+    "channel": {
+      "type": "string",
+      "default": "stable",
+      "enum": ["stable", "alpha", "enterprise"],
+      "description": "Release channel to install from when version is 'latest'. 'enterprise' is an xAI-defined channel name; consult your xAI enterprise agreement for what it provides."
+    }
+  }
+}
