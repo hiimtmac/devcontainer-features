@@ -1,4 +1,3 @@
-# test/swiftly/test.sh
 #!/usr/bin/env bash
 set -euo pipefail
 
