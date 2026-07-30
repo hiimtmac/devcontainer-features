@@ -40,6 +40,18 @@ Install swiftly only, no Swift toolchain:
 | `installSwift`    | boolean | `true`   | Also install a Swift toolchain via `swiftly install`. Set `false` to install swiftly only.                       |
 | `swiftVersion`    | string  | `latest` | Swift toolchain version, e.g. `6.3.3`, or `main-snapshot`. Ignored if `installSwift` is `false`.                 |
 
+## Caching the toolchain across rebuilds
+
+There's no auth to persist for swiftly, but you can cache the downloaded Swift toolchain to skip re-downloading it on rebuild:
+
+```json
+"mounts": [
+    "source=swiftly-toolchains-${devcontainerId},target=/home/<remoteUser>/.swiftly,type=volume"
+]
+```
+
+Note: this feature already installs a toolchain into that same path during the image build. Mounting an empty volume there afterward shadows that pre-baked install, so `swiftly install` effectively runs again on first container start anyway. This is only worth doing if you frequently switch Swift versions and want the download cache to persist across those switches — it doesn't let you skip the feature's own install step.
+
 ## Requirements
 
 - **Base image**: Debian/Ubuntu-based, with `apt-get` available. Tested against `mcr.microsoft.com/devcontainers/base:ubuntu-24.04`.

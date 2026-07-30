@@ -31,6 +31,24 @@ Reference any feature in your `devcontainer.json`:
 - **Pin what upstream lets you pin, and verify what upstream lets you verify.** Where the upstream project publishes signed manifests or PGP keys (Claude Code, swiftly), this repo uses them. Where it doesn't (xAI's installer), that's called out explicitly rather than implied.
 - **Idempotent installs, least-privilege where possible.** Installers run as the container's `remoteUser` rather than root wherever the upstream tool supports it, so installed files land in the right home directory without recursive `chown` fixups at every container start.
 
+## Persisting authentication across rebuilds
+
+Neither `claude-code` nor `grok-build` mount or persist auth state themselves — that's a deliberate choice (see [Design principles](#design-principles) above). To avoid re-authenticating on every rebuild, add volumes to your own `devcontainer.json`:
+
+```json
+{
+  "remoteUser": "vscode",
+  "mounts": [
+    "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
+    "source=grok-build-config-${devcontainerId},target=/home/vscode/.grok,type=volume"
+  ]
+}
+```
+
+Replace `/home/vscode` with your `remoteUser`'s actual home directory. The `${devcontainerId}` suffix scopes each volume to this specific project, so auth survives rebuilds but stays isolated from other projects. Docker creates named volumes automatically on first use — no extra setup required.
+
+If you'd rather share one login across every project on your machine instead of per-project isolation, use a host bind mount in place of the volume (`source=${localEnv:HOME}/.claude,...,type=bind`), plus an `initializeCommand` to pre-create the host directory since binds require the source to already exist.
+
 ## Registry
 
 Features are published to `ghcr.io/hiimtmac/devcontainer-features/<feature-id>:<version>`.
